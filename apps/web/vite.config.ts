@@ -1,5 +1,6 @@
 import react from "@vitejs/plugin-react";
 import { defineConfig, loadEnv, type Plugin } from "vite";
+import { analytics } from "./vite.analytics";
 
 /** Absolute URLs for canonical, Open Graph, JSON-LD, robots.txt and sitemap.xml come from the public origin. */
 function seo(origin: string): Plugin {
@@ -19,7 +20,8 @@ function seo(origin: string): Plugin {
 
 // The browser talks to Fastify through the same origin so the HttpOnly session cookie stays first-party.
 export default defineConfig(({ mode }) => {
-	const origin = (process.env.VITE_PUBLIC_ORIGIN || loadEnv(mode, process.cwd(), "VITE_").VITE_PUBLIC_ORIGIN || "https://olowo.emtech.cc").replace(/\/+$/, "");
+	const env = loadEnv(mode, process.cwd(), "VITE_");
+	const origin = (env.VITE_PUBLIC_ORIGIN || "https://olowo.emtech.cc").replace(/\/+$/, "");
 	return {
 		build: {
 			outDir: "dist/client"
@@ -30,6 +32,6 @@ export default defineConfig(({ mode }) => {
 				"/v1": process.env.OLOWO_API_ORIGIN ?? "http://127.0.0.1:8787"
 			}
 		},
-		plugins: [react(), seo(origin)]
+		plugins: [react(), seo(origin), analytics(env)]
 	};
 });

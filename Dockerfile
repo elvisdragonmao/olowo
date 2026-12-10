@@ -35,6 +35,10 @@ FROM deps AS web-build
 ARG VITE_MAPBOX_ACCESS_TOKEN
 # Canonical and Open Graph URLs.
 ARG VITE_PUBLIC_ORIGIN
+ARG VITE_ANALYTICS_SCRIPT_URL
+ARG VITE_UMAMI_WEBSITE_ID
+ARG VITE_UMAMI_DOMAINS
+ARG VITE_GA_MEASUREMENT_ID
 COPY apps/web apps/web
 RUN pnpm --filter @olowo/web exec tsc && pnpm --filter @olowo/web exec vite build
 
